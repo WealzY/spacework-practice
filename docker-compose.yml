@@ -1,0 +1,14 @@
+name: spacework
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:${SPACEWORK_PORT:-5048}:8080"
+    environment:
+      SPACEWORK_DB: /app/data/spacework.db
+      SPACEWORK_ADMIN_PASSWORD: "${SPACEWORK_ADMIN_PASSWORD:-}"
+    volumes:
+      - data:/app/data
+
+volumes:
+  data:

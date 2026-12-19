@@ -12,7 +12,8 @@ internal static class Program
         CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("ru-RU");
         try
         {
-            var database = new Workspace(Workspace.DefaultPath());
+            var path = Workspace.DefaultPath();
+            var database = new Workspace(path);
             database.Initialize();
 
             while (true)
@@ -20,6 +21,9 @@ internal static class Program
                 using var login = new LoginForm(database);
                 if (login.ShowDialog() != DialogResult.OK)
                     return;
+
+                if (login.Session.User.IsAdmin)
+                    Ui.Run(() => login.Session.BackupForToday());
 
                 using var main = new CatalogForm(login.Session);
                 Application.Run(main);

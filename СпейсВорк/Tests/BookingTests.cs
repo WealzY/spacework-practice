@@ -118,6 +118,47 @@ public sealed class BookingTests : IDisposable
     }
 
     [Fact]
+    public void CompletedBookingCannotBeCancelledThroughApi()
+    {
+        var booking = _client.Book(_room.Id, Start, Start.AddHours(1));
+        _clock.Setup(t => t.GetUtcNow()).Returns(new DateTimeOffset(2027, 1, 15, 12, 0, 0, TimeSpan.Zero));
+
+        var error = Assert.Throws<PracticeException>(() => _client.Cancel(booking.Id));
+
+        Assert.Equal(409, error.StatusCode);
+        Assert.Equal("confirmed", _client.Bookings().Single().Status);
+        Assert.Equal(404, Assert.Throws<PracticeException>(() => _admin.Cancel(-1)).StatusCode);
+    }
+
+    [Fact]
+    public void DailyBackupIsNotReplacedByNextLogin()
+    {
+        var name = Guid.NewGuid().ToString("N");
+        var file = Path.Combine(AppContext.BaseDirectory, name + ".db");
+        var snapshot = Path.Combine(AppContext.BaseDirectory, "backups", name + "-2027-01-01.db");
+        try
+        {
+            var db = new Workspace(file, _clock.Object);
+            db.Initialize(Password);
+            var admin = db.Login("admin@spacework.local", Password);
+            admin.BackupForToday();
+
+            admin.Book(_room.Id, Start, Start.AddHours(1));
+            admin.BackupForToday();
+
+            using var copy = new SqliteConnection($"Data Source={snapshot};Pooling=False;Mode=ReadOnly");
+            Assert.Equal(0, copy.ExecuteScalar<int>("SELECT COUNT(*) FROM bookings"));
+            Assert.Single(admin.Bookings());
+            Assert.Equal(403, Assert.Throws<PracticeException>(_client.BackupForToday).StatusCode);
+        }
+        finally
+        {
+            File.Delete(file);
+            File.Delete(snapshot);
+        }
+    }
+
+    [Fact]
     public void InvalidTimesAndUnknownSpacesFailBeforeSaving()
     {
         var error = Assert.Throws<PracticeException>(() => _client.Book(-1, Start, Start.AddHours(1)));

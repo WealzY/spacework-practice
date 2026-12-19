@@ -120,6 +120,21 @@ public sealed partial class Session
                 row.Discount)).ToList();
     }
 
+    /// <summary>При первом входе администратора за день сохраняет снимок рядом с базой.</summary>
+    public void BackupForToday()
+    {
+        RequireAdmin();
+        using var db = _workspace.Open();
+        var path = db.DataSource;
+        if (string.IsNullOrEmpty(path)) return;
+        var folder = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(path))!, "backups");
+        var day = _workspace.Clock.GetUtcNow().AddHours(3);
+        var file = Path.Combine(folder, $"{Path.GetFileNameWithoutExtension(path)}-{day:yyyy-MM-dd}.db");
+        if (File.Exists(file)) return;
+        Directory.CreateDirectory(folder);
+        Backup(file);
+    }
+
     /// <summary>Создаёт независимую согласованную копию файла SQLite.</summary>
     public void Backup(string destinationPath)
     {

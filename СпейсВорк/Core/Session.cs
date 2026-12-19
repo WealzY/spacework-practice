@@ -141,10 +141,13 @@ public sealed partial class Session
     {
         _workspace.Write((db, tx) =>
         {
-            var owner = db.ExecuteScalar<long?>("SELECT user_id FROM bookings WHERE id=@bookingId", new { bookingId }, tx)
-                ?? throw new PracticeException("Бронь не найдена.", 404);
-            if (!User.IsAdmin && owner != User.Id)
+            var booking = db.QuerySingleOrDefault<(long Owner, string End)>(
+                "SELECT user_id, ends_at FROM bookings WHERE id=@bookingId", new { bookingId }, tx);
+            if (booking.End == null) throw new PracticeException("Бронь не найдена.", 404);
+            if (!User.IsAdmin && booking.Owner != User.Id)
                 throw new PracticeException("Можно отменить только свою бронь.", 403);
+            if (FromDatabase(booking.End) <= _workspace.Clock.GetUtcNow().UtcDateTime.AddHours(3))
+                throw new PracticeException("Нельзя отменить завершённое бронирование.", 409);
             var count = db.Execute("""
                 UPDATE bookings SET status='cancelled' WHERE id=@bookingId AND status='confirmed'
                 """, new { bookingId }, tx);

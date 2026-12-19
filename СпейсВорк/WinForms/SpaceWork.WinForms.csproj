@@ -9,10 +9,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Dapper" Version="2.1.66" />
-    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.12" />
-    <Compile Include="../Data/CatalogRepository.cs" Link="Data/CatalogRepository.cs" />
-    <Compile Include="../Models/Space.cs" Link="Models/Space.cs" />
+    <ProjectReference Include="../Core/SpaceWork.Core.csproj" />
+    <PackageReference Include="QRCoder" Version="1.10.0" />
     <Compile Update="CatalogForm.cs">
       <SubType>Form</SubType>
     </Compile>

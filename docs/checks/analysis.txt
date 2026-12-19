@@ -1,0 +1,22 @@
+MSBuild 18  /  Release  /  RunAnalyzers=true  /  WarnAsError
+
+  SpaceWork.Core -> СпейсВорк\Core\bin\Release\net10.0\SpaceWork.Core.dll
+  SpaceWork.WinForms -> СпейсВорк\WinForms\bin\Release\net10.0-windows\SpaceWork.WinForms.dll
+  SpaceWork.Tests -> СпейсВорк\Tests\bin\Release\net10.0\SpaceWork.Tests.dll
+  SpaceWork -> СпейсВорк\bin\Release\net10.0\SpaceWork.dll
+
+Сборка успешно завершена.
+    Предупреждений: 0
+    Ошибок: 0
+
+Прошло времени 00:00:12.45
+
+dotnet package list --vulnerable --include-transitive
+
+Использовались следующие источники:
+   https://api.nuget.org/v3/index.json
+
+Указанный проект "SpaceWork.WinForms" не содержит уязвимых пакетов для текущих источников.
+Указанный проект "SpaceWork.Core" не содержит уязвимых пакетов для текущих источников.
+Указанный проект "SpaceWork.Tests" не содержит уязвимых пакетов для текущих источников.
+Указанный проект "SpaceWork" не содержит уязвимых пакетов для текущих источников.

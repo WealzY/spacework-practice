@@ -1,3 +1,6 @@
+using System.Globalization;
+using SpaceWork.Core;
+
 namespace SpaceWork.WinForms;
 
 internal static class Program
@@ -6,25 +9,31 @@ internal static class Program
     private static void Main()
     {
         ApplicationConfiguration.Initialize();
-        Application.Run(new CatalogForm(FindDatabase()));
-    }
-
-    private static string FindDatabase()
-    {
-        var localDatabase = Path.Combine(AppContext.BaseDirectory, "spacework.db");
-        if (File.Exists(localDatabase))
+        CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("ru-RU");
+        try
         {
-            return localDatabase;
-        }
+            var path = Workspace.DefaultPath();
+            var database = new Workspace(path);
+            database.Initialize();
 
-        for (var folder = new DirectoryInfo(AppContext.BaseDirectory); folder is not null; folder = folder.Parent)
-        {
-            if (File.Exists(Path.Combine(folder.FullName, "SpaceWork.sln")) && folder.Parent is not null)
+            while (true)
             {
-                return Path.Combine(folder.Parent.FullName, "База данных", "spacework.db");
+                using var login = new LoginForm(database);
+                if (login.ShowDialog() != DialogResult.OK)
+                    return;
+
+                if (login.Session.User.IsAdmin)
+                    Ui.Run(() => login.Session.BackupForToday());
+
+                using var main = new CatalogForm(login.Session);
+                Application.Run(main);
+                if (!main.SignOut)
+                    return;
             }
         }
-
-        return localDatabase;
+        catch (Exception error)
+        {
+            MessageBox.Show(error.Message, "СпейсВорк", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
     }
 }

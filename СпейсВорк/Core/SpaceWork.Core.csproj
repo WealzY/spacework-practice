@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.66" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.12" />
+    <EmbeddedResource Include="../../База данных/schema.sql" LogicalName="schema.sql" />
+    <EmbeddedResource Include="../../База данных/booking_objects.sql" LogicalName="booking_objects.sql" />
+    <EmbeddedResource Include="../../База данных/catalog.json" LogicalName="catalog.json" />
+  </ItemGroup>
+</Project>

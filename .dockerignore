@@ -1,0 +1,18 @@
+**
+!База данных/
+База данных/*
+!База данных/schema.sql
+!База данных/booking_objects.sql
+!База данных/catalog.json
+!СпейсВорк/
+СпейсВорк/*
+!СпейсВорк/SpaceWork.csproj
+!СпейсВорк/*.cs
+!СпейсВорк/appsettings.json
+!СпейсВорк/Api/
+СпейсВорк/Api/*
+!СпейсВорк/Api/*.cs
+!СпейсВорк/Core/
+СпейсВорк/Core/*
+!СпейсВорк/Core/*.cs
+!СпейсВорк/Core/SpaceWork.Core.csproj

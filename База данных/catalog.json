@@ -1,0 +1,82 @@
+{
+  "rates": [
+    {
+      "name": "Рабочее место",
+      "hourly_price_kopecks": 20000
+    },
+    {
+      "name": "Малая переговорная",
+      "hourly_price_kopecks": 50000
+    },
+    {
+      "name": "Большая переговорная",
+      "hourly_price_kopecks": 80000
+    }
+  ],
+  "spaces": [
+    {
+      "name": "Стол 1",
+      "kind": "desk",
+      "capacity": 1,
+      "map_x": 18,
+      "map_y": 27,
+      "rate": "Рабочее место"
+    },
+    {
+      "name": "Стол 2",
+      "kind": "desk",
+      "capacity": 1,
+      "map_x": 34,
+      "map_y": 27,
+      "rate": "Рабочее место"
+    },
+    {
+      "name": "Стол 3",
+      "kind": "desk",
+      "capacity": 1,
+      "map_x": 50,
+      "map_y": 27,
+      "rate": "Рабочее место"
+    },
+    {
+      "name": "Стол 4",
+      "kind": "desk",
+      "capacity": 1,
+      "map_x": 18,
+      "map_y": 66,
+      "rate": "Рабочее место"
+    },
+    {
+      "name": "Стол 5",
+      "kind": "desk",
+      "capacity": 1,
+      "map_x": 34,
+      "map_y": 66,
+      "rate": "Рабочее место"
+    },
+    {
+      "name": "Стол 6",
+      "kind": "desk",
+      "capacity": 1,
+      "map_x": 50,
+      "map_y": 66,
+      "rate": "Рабочее место"
+    },
+    {
+      "name": "Переговорная 1",
+      "kind": "meeting_room",
+      "capacity": 4,
+      "map_x": 79,
+      "map_y": 27,
+      "rate": "Малая переговорная"
+    },
+    {
+      "name": "Переговорная 2",
+      "kind": "meeting_room",
+      "capacity": 8,
+      "map_x": 79,
+      "map_y": 66,
+      "rate": "Большая переговорная"
+    }
+  ]
+}

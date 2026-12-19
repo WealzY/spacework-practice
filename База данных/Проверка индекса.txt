@@ -1,0 +1,25 @@
+Проверка индекса поиска бронирований в SQLite
+
+В копии базы добавлена бронь «Переговорная 1» на 18.12.2026 с 14:00 до 16:00 мск. Проверяем запрос на 14:30–15:30 мск. В базе время хранится в UTC.
+
+EXPLAIN QUERY PLAN
+SELECT 1
+FROM bookings
+WHERE space_id = :space_id
+  AND status = 'confirmed'
+  AND starts_at < :requested_end
+  AND ends_at > :requested_start
+LIMIT 1;
+
+Параметры запроса
+space_id = 7
+requested_start = '2026-12-18 11:30:00'
+requested_end = '2026-12-18 12:30:00'
+
+До создания индекса
+SCAN bookings
+
+После создания индекса
+SEARCH bookings USING COVERING INDEX idx_bookings_confirmed_space_start (space_id=? AND starts_at<?)
+
+Результат запроса в обоих случаях одинаковый, найдено пересечение. После создания индекса SQLite ищет запись по номеру места и времени начала. Условие по времени окончания отбирает пересечения среди найденных записей.

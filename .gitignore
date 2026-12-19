@@ -1,0 +1,23 @@
+/Исходные материалы/
+*.docx
+*.db
+*.db-*
+*.db3
+*.db3-*
+*.sqlite
+*.sqlite-*
+*.user
+*.suo
+*.log
+.env
+.env.*
+!.env.example
+.vs/
+**/bin/
+**/obj/
+.nuget/
+.dotnet/
+**/TestResults/
+__pycache__/
+.local/
+.проверка*/

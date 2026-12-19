@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="spacework-use-cases" name="Use Case">
+    <mxGraphModel dx="1430" dy="805" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1400" pageHeight="805" background="#ffffff" math="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="system" parent="1" value="" style="rounded=0;html=0;container=1;collapsible=0;recursiveResize=0;strokeWidth=1;strokeColor=#575757;fillColor=#ffffff;" vertex="1">
+          <mxGeometry x="205" y="62" width="975" height="696" as="geometry" />
+        </mxCell>
+        <mxCell id="system-name" parent="system" value="Система бронирования «СпейсВорк»" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontFamily=Arial;fontColor=#242424;strokeColor=none;fillColor=none;fontStyle=1;fontSize=18;" vertex="1">
+          <mxGeometry x="0" y="8" width="975" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="client" parent="1" value="" style="shape=umlActor;html=0;outlineConnect=0;strokeColor=#575757;fillColor=#ffffff;strokeWidth=1.5;" vertex="1">
+          <mxGeometry x="67" y="375" width="52" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="client-label" parent="1" value="Клиент" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontFamily=Arial;fontColor=#242424;strokeColor=none;fillColor=none;fontSize=15;" vertex="1">
+          <mxGeometry x="13.0" y="477" width="160" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="administrator" parent="1" value="" style="shape=umlActor;html=0;outlineConnect=0;strokeColor=#575757;fillColor=#ffffff;strokeWidth=1.5;" vertex="1">
+          <mxGeometry x="1260" y="375" width="52" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="administrator-label" parent="1" value="Администратор" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontFamily=Arial;fontColor=#242424;strokeColor=none;fillColor=none;fontSize=15;" vertex="1">
+          <mxGeometry x="1206.0" y="477" width="160" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="login" parent="system" value="Войти в систему" style="ellipse;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#242424;strokeColor=#575757;fillColor=#ffffff;strokeWidth=1.2;" vertex="1">
+          <mxGeometry x="350" y="43" width="270" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="availability" parent="system" value="Проверить&#10;занятость" style="ellipse;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#242424;strokeColor=#575757;fillColor=#ffffff;strokeWidth=1.2;" vertex="1">
+          <mxGeometry x="450" y="190" width="178" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="price" parent="system" value="Рассчитать&#10;стоимость" style="ellipse;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#242424;strokeColor=#575757;fillColor=#ffffff;strokeWidth=1.2;" vertex="1">
+          <mxGeometry x="450" y="290" width="178" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="map" parent="system" value="Посмотреть карту&#10;и найти место" style="ellipse;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#242424;strokeColor=#575757;fillColor=#ffffff;strokeWidth=1.2;" vertex="1">
+          <mxGeometry x="43" y="153" width="300" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="booking" parent="system" value="Забронировать место" style="ellipse;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#242424;strokeColor=#575757;fillColor=#ffffff;strokeWidth=1.2;" vertex="1">
+          <mxGeometry x="43" y="238" width="300" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="my_bookings" parent="system" value="Посмотреть свои&#10;бронирования" style="ellipse;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#242424;strokeColor=#575757;fillColor=#ffffff;strokeWidth=1.2;" vertex="1">
+          <mxGeometry x="43" y="323" width="300" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="cancel" parent="system" value="Отменить свою бронь" style="ellipse;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#242424;strokeColor=#575757;fillColor=#ffffff;strokeWidth=1.2;" vertex="1">
+          <mxGeometry x="43" y="408" width="300" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="qr_pass" parent="system" value="Получить QR-пропуск" style="ellipse;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#242424;strokeColor=#575757;fillColor=#ffffff;strokeWidth=1.2;" vertex="1">
+          <mxGeometry x="43" y="493" width="300" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="my_subscription" parent="system" value="Посмотреть свой абонемент" style="ellipse;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#242424;strokeColor=#575757;fillColor=#ffffff;strokeWidth=1.2;" vertex="1">
+          <mxGeometry x="43" y="578" width="300" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="manage_catalog" parent="system" value="Управлять местами&#10;и тарифами" style="ellipse;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#242424;strokeColor=#575757;fillColor=#ffffff;strokeWidth=1.2;" vertex="1">
+          <mxGeometry x="645" y="153" width="286" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="import_catalog" parent="system" value="Импортировать места&#10;и тарифы из JSON" style="ellipse;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#242424;strokeColor=#575757;fillColor=#ffffff;strokeWidth=1.2;" vertex="1">
+          <mxGeometry x="645" y="238" width="286" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="subscription_types" parent="system" value="Настроить виды&#10;абонементов" style="ellipse;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#242424;strokeColor=#575757;fillColor=#ffffff;strokeWidth=1.2;" vertex="1">
+          <mxGeometry x="645" y="323" width="286" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="assign_subscription" parent="system" value="Выдать абонемент&#10;клиенту" style="ellipse;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#242424;strokeColor=#575757;fillColor=#ffffff;strokeWidth=1.2;" vertex="1">
+          <mxGeometry x="645" y="408" width="286" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="report" parent="system" value="Посмотреть и выгрузить&#10;отчёт по бронированиям" style="ellipse;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#242424;strokeColor=#575757;fillColor=#ffffff;strokeWidth=1.2;" vertex="1">
+          <mxGeometry x="645" y="493" width="286" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="backup" parent="system" value="Создать резервную&#10;копию базы" style="ellipse;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#242424;strokeColor=#575757;fillColor=#ffffff;strokeWidth=1.2;" vertex="1">
+          <mxGeometry x="645" y="578" width="286" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="association-0" parent="1" edge="1" style="html=0;rounded=0;startArrow=none;strokeColor=#575757;strokeWidth=1.15;fontFamily=Arial;fontSize=13;fontColor=#242424;labelBackgroundColor=#ffffff;edgeStyle=segmentEdgeStyle;endArrow=none;exitX=0.5;exitY=0;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" source="client" target="login" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="93" y="138" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="association-1" parent="1" edge="1" style="html=0;rounded=0;startArrow=none;strokeColor=#575757;strokeWidth=1.15;fontFamily=Arial;fontSize=13;fontColor=#242424;labelBackgroundColor=#ffffff;edgeStyle=segmentEdgeStyle;endArrow=none;exitX=0.5;exitY=0;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" source="administrator" target="login" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1286" y="138" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="association-2" parent="1" edge="1" style="html=0;rounded=0;startArrow=none;strokeColor=#575757;strokeWidth=1.15;fontFamily=Arial;fontSize=13;fontColor=#242424;labelBackgroundColor=#ffffff;noEdgeStyle=1;endArrow=none;exitX=1;exitY=0.4;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" source="client" target="map" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="association-3" parent="1" edge="1" style="html=0;rounded=0;startArrow=none;strokeColor=#575757;strokeWidth=1.15;fontFamily=Arial;fontSize=13;fontColor=#242424;labelBackgroundColor=#ffffff;noEdgeStyle=1;endArrow=none;exitX=1;exitY=0.4;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" source="client" target="booking" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="association-4" parent="1" edge="1" style="html=0;rounded=0;startArrow=none;strokeColor=#575757;strokeWidth=1.15;fontFamily=Arial;fontSize=13;fontColor=#242424;labelBackgroundColor=#ffffff;noEdgeStyle=1;endArrow=none;exitX=1;exitY=0.4;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" source="client" target="my_bookings" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="association-5" parent="1" edge="1" style="html=0;rounded=0;startArrow=none;strokeColor=#575757;strokeWidth=1.15;fontFamily=Arial;fontSize=13;fontColor=#242424;labelBackgroundColor=#ffffff;noEdgeStyle=1;endArrow=none;exitX=1;exitY=0.4;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" source="client" target="cancel" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="association-6" parent="1" edge="1" style="html=0;rounded=0;startArrow=none;strokeColor=#575757;strokeWidth=1.15;fontFamily=Arial;fontSize=13;fontColor=#242424;labelBackgroundColor=#ffffff;noEdgeStyle=1;endArrow=none;exitX=1;exitY=0.4;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" source="client" target="qr_pass" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="association-7" parent="1" edge="1" style="html=0;rounded=0;startArrow=none;strokeColor=#575757;strokeWidth=1.15;fontFamily=Arial;fontSize=13;fontColor=#242424;labelBackgroundColor=#ffffff;noEdgeStyle=1;endArrow=none;exitX=1;exitY=0.4;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" source="client" target="my_subscription" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="association-8" parent="1" edge="1" style="html=0;rounded=0;startArrow=none;strokeColor=#575757;strokeWidth=1.15;fontFamily=Arial;fontSize=13;fontColor=#242424;labelBackgroundColor=#ffffff;noEdgeStyle=1;endArrow=none;exitX=0;exitY=0.4;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" source="administrator" target="manage_catalog" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="association-9" parent="1" edge="1" style="html=0;rounded=0;startArrow=none;strokeColor=#575757;strokeWidth=1.15;fontFamily=Arial;fontSize=13;fontColor=#242424;labelBackgroundColor=#ffffff;noEdgeStyle=1;endArrow=none;exitX=0;exitY=0.4;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" source="administrator" target="import_catalog" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="association-10" parent="1" edge="1" style="html=0;rounded=0;startArrow=none;strokeColor=#575757;strokeWidth=1.15;fontFamily=Arial;fontSize=13;fontColor=#242424;labelBackgroundColor=#ffffff;noEdgeStyle=1;endArrow=none;exitX=0;exitY=0.4;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" source="administrator" target="subscription_types" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="association-11" parent="1" edge="1" style="html=0;rounded=0;startArrow=none;strokeColor=#575757;strokeWidth=1.15;fontFamily=Arial;fontSize=13;fontColor=#242424;labelBackgroundColor=#ffffff;noEdgeStyle=1;endArrow=none;exitX=0;exitY=0.4;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" source="administrator" target="assign_subscription" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="association-12" parent="1" edge="1" style="html=0;rounded=0;startArrow=none;strokeColor=#575757;strokeWidth=1.15;fontFamily=Arial;fontSize=13;fontColor=#242424;labelBackgroundColor=#ffffff;noEdgeStyle=1;endArrow=none;exitX=0;exitY=0.4;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" source="administrator" target="report" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="association-13" parent="1" edge="1" style="html=0;rounded=0;startArrow=none;strokeColor=#575757;strokeWidth=1.15;fontFamily=Arial;fontSize=13;fontColor=#242424;labelBackgroundColor=#ffffff;noEdgeStyle=1;endArrow=none;exitX=0;exitY=0.4;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" source="administrator" target="backup" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="association-14" parent="1" edge="1" style="html=0;rounded=0;startArrow=none;strokeColor=#575757;strokeWidth=1.15;fontFamily=Arial;fontSize=13;fontColor=#242424;labelBackgroundColor=#ffffff;noEdgeStyle=1;endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" source="booking" target="availability" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="association-15" parent="1" edge="1" style="html=0;rounded=0;startArrow=none;strokeColor=#575757;strokeWidth=1.15;fontFamily=Arial;fontSize=13;fontColor=#242424;labelBackgroundColor=#ffffff;noEdgeStyle=1;endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" source="booking" target="price" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,25 @@
+01-start {Width=414, Height=378}
+OK Вход admin@example.test
+02-register {Width=414, Height=359}
+OK Вход client@example.test
+03-login {Width=414, Height=270}
+OK Вход client@example.test
+OK Разделы клиента
+OK Занятое место недоступно
+OK 90 мин. 500 руб./ч со скидкой
+04-map {Width=1096, Height=674}
+OK Фильтры
+04-filter {Width=1096, Height=674}
+05-pass {Width=350, Height=441}
+OK Создание брони из формы
+OK Повторная бронь заблокирована
+06-bookings {Width=1096, Height=674}
+07-membership {Width=1096, Height=674}
+OK Разделы администратора
+08-plans {Width=1096, Height=674}
+09-editor {Width=1096, Height=674}
+10-report {Width=1096, Height=674}
+OK При отмене пропуск удалён
+11-cancel {Width=1096, Height=674}
+OK После отмены можно бронировать
+OK Выход из аккаунта

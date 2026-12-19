@@ -1,0 +1,44 @@
+Проверка копии spacework.db без графического интерфейса.
+Модуль DBeaver Community 26.3.0
+org.jkiss.dbeaver.model.impl.jdbc.JDBCUtils.queryStrings
+SQLite JDBC 3.55.0.0
+SELECT s.name || ' | ' || s.capacity || ' | ' || r.name || ' | ' || (r.hourly_price_kopecks / 100.0) FROM spaces AS s JOIN rates AS r ON r.id=s.rate_id ORDER BY s.id
+Место | Вместимость | Тариф | Цена за час в рублях
+Стол 1 | 1 | Рабочее место | 200.0
+Стол 2 | 1 | Рабочее место | 200.0
+Стол 3 | 1 | Рабочее место | 200.0
+Стол 4 | 1 | Рабочее место | 200.0
+Стол 5 | 1 | Рабочее место | 200.0
+Стол 6 | 1 | Рабочее место | 200.0
+Переговорная 1 | 4 | Малая переговорная | 500.0
+Переговорная 2 | 8 | Большая переговорная | 800.0
+Строк в каталоге = 8
+PRAGMA integrity_check = [ok]
+PRAGMA foreign_key_check, нарушений = 0
+
+Создание новой базы spacework-empty.db без графического интерфейса.
+DBeaver Community 26.3.0. Модуль org.jkiss.dbeaver.model.impl.jdbc.JDBCUtils.
+Выполнение команд через executeStatement, выборки через queryStrings и queryLong.
+schema.sql — выполнено команд 12
+booking_objects.sql — выполнено команд 7
+Таблиц — 9
+booking_history, bookings, membership_plans, memberships, passes, rates, roles, spaces, users
+Первичных ключей — 9
+booking_history.id, bookings.id, membership_plans.id, memberships.id, passes.id, rates.id, roles.id, spaces.id, users.id
+Внешних ключей — 9, включая один составной
+booking_history (booking_id) -> bookings (id)
+bookings (membership_id, user_id) -> memberships (id, user_id)
+bookings (space_id) -> spaces (id)
+bookings (user_id) -> users (id)
+memberships (plan_id) -> membership_plans (id)
+memberships (user_id) -> users (id)
+passes (booking_id) -> bookings (id)
+spaces (rate_id) -> rates (id)
+users (role_id) -> roles (id)
+Представление — space_occupancy
+Триггеры — trg_bookings_audit_insert, trg_bookings_audit_status
+Дополнительный индекс — idx_bookings_confirmed_space_start
+Проверка. В представлении после брони 1 запись, после отмены 0. Журнал — created, status_changed.
+Транзакция с тестовыми записями отменена. Во всех таблицах 0 записей.
+PRAGMA integrity_check = [ok]
+PRAGMA foreign_key_check, нарушений = 0

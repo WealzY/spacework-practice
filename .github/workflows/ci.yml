@@ -1,0 +1,67 @@
+name: SpaceWork
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Сборка решения с WinForms
+        run: dotnet build "СпейсВорк/SpaceWork.sln" -c Release
+      - name: Тесты и сбор покрытия
+        run: dotnet test "СпейсВорк/Tests/SpaceWork.Tests.csproj" -c Release --no-build --collect:"XPlat Code Coverage" --results-directory TestResults
+      - name: Проверка покрытия бизнес-логики
+        shell: pwsh
+        run: |
+          $report = Get-ChildItem -LiteralPath TestResults -Recurse -Filter coverage.cobertura.xml | Select-Object -First 1
+          if (-not $report) { throw 'Отчёт о покрытии не создан.' }
+          [xml]$xml = Get-Content -LiteralPath $report.FullName -Raw
+          $core = $xml.SelectSingleNode("/coverage/packages/package[@name='SpaceWork.Core']")
+          if (-not $core) { throw 'В отчёте отсутствует SpaceWork.Core.' }
+          $rate = [double]::Parse($core.GetAttribute('line-rate'), [Globalization.CultureInfo]::InvariantCulture)
+          Write-Output ("Покрытие SpaceWork.Core — {0:P1}" -f $rate)
+          if ($rate -lt 0.70) { throw 'Покрытие ниже 70 %.' }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: coverage
+          path: TestResults/**/coverage.cobertura.xml
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Сборка и запуск API
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+          docker compose up -d --build
+      - name: Сохранение пользователя при пересоздании контейнера
+        shell: bash
+        run: |
+          url=http://127.0.0.1:5048
+          wait_for_api() {
+            curl -fsS --max-time 5 --retry 12 --retry-delay 2 --retry-all-errors "$url/health"
+          }
+          wait_for_api
+          email='ci@example.test'
+          password=$(openssl rand -hex 16)
+          account=$(jq -n --arg email "$email" --arg password "$password" '{email: $email, password: $password}')
+          registration=$(jq '. + {name: "Тест CI"}' <<< "$account")
+          curl -fsS --json "$registration" "$url/api/auth/register" -o /dev/null
+          docker compose up -d --force-recreate
+          wait_for_api
+          curl -fsS --json "$account" "$url/api/auth/login" | jq -e --arg email "$email" '.user.email == $email and (.token | length > 0)'
+      - name: Остановка API
+        if: always()
+        run: docker compose down

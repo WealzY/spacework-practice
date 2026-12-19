@@ -1,59 +1,54 @@
-using Microsoft.Data.Sqlite;
-using SpaceWork.Data;
+using SpaceWork.Core;
 
 namespace SpaceWork.WinForms;
 
-/// <summary>Показывает рабочие места и переговорные с их тарифами.</summary>
+/// <summary>Окно клиента или администратора с доступными ему разделами.</summary>
 public sealed partial class CatalogForm : Form
 {
-    private readonly string _databasePath = "";
+    internal bool SignOut { get; private set; }
 
     public CatalogForm()
     {
         InitializeComponent();
     }
 
-    internal CatalogForm(string databasePath) : this()
+    internal CatalogForm(Session session) : this()
     {
-        _databasePath = databasePath;
-        Shown += LoadCatalog;
+        var user = session.User;
+        var role = user.IsAdmin ? "Администратор" : "Клиент";
+        _account.Text = $"{user.Name}  ({role})";
+
+        var catalog = new MapPage(session);
+        AddTab("Карта офиса", catalog, catalog.RefreshPlaces);
+        var bookings = new BookingsPage(session);
+        AddTab(user.IsAdmin ? "Все бронирования" : "Мои бронирования", bookings, bookings.Reload);
+
+        var memberships = new MembershipPage(session);
+        AddTab("Абонементы", memberships, memberships.Reload);
+        if (user.IsAdmin)
+        {
+            var editor = new CatalogEditor(session);
+            AddTab("Места и тарифы", editor, editor.Reload);
+        }
+        Shown += (_, _) => Ui.Run(catalog.RefreshPlaces);
     }
 
-    private async void LoadCatalog(object? sender, EventArgs e)
+    private void AddTab(string title, Control content, Action reload)
     {
-        if (!File.Exists(_databasePath))
+        var page = new TabPage(title) { BackColor = Color.White, Padding = new Padding(9) };
+        content.Dock = DockStyle.Fill;
+        page.Controls.Add(content);
+        _tabs.TabPages.Add(page);
+        _tabs.SelectedIndexChanged += (_, _) =>
         {
-            _status.Text = "База spacework.db не найдена.";
-            return;
-        }
+            if (_tabs.SelectedTab == page)
+                Ui.Run(reload);
+        };
+    }
 
-        try
-        {
-            var catalog = new CatalogRepository(_databasePath);
-            var spaces = await catalog.GetSpacesAsync(CancellationToken.None);
-            if (IsDisposed)
-            {
-                return;
-            }
-
-            foreach (var space in spaces)
-            {
-                _places.Rows.Add(
-                    space.Name,
-                    space.Kind == "desk" ? "Рабочее место" : "Переговорная",
-                    space.Capacity,
-                    space.RateName,
-                    space.HourlyPriceKopecks / 100m);
-            }
-
-            _status.Text = $"Мест в каталоге: {_places.Rows.Count}";
-        }
-        catch (SqliteException)
-        {
-            if (!IsDisposed)
-            {
-                _status.Text = "Не удалось прочитать каталог из SQLite.";
-            }
-        }
+    private void LogoutClick(object? sender, EventArgs e)
+    {
+        SignOut = true;
+        Close();
     }
 }

@@ -1,0 +1,531 @@
+{
+  "info": {
+    "name": "СпейсВорк. Бронирование",
+    "description": "Сначала запустите API и выберите окружение «СпейсВорк локально». Выполните всю коллекцию по порядку. Она создаёт отдельную учебную учётную запись, выбирает свободное место через два дня, оформляет и отменяет бронь. В базе сохраняется история отмены. Используйте тестовую базу.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "01. Сервер отвечает",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Статус ok\", () => pm.expect(pm.response.json().status).to.eql(\"ok\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "02. Без входа профиль закрыт",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/me",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "03. Регистрация клиента",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const id = pm.variables.replaceIn(\"{{$guid}}\");",
+              "pm.environment.set(\"email\", \"client-\" + id + \"@example.test\");",
+              "pm.environment.set(\"password\", pm.variables.replaceIn(\"{{$guid}}\"));",
+              "const date = new Date(Date.now() + 2 * 86400000).toISOString().slice(0, 10);",
+              "pm.environment.set(\"start\", date + \"T12:00:00\");",
+              "pm.environment.set(\"end\", date + \"T13:00:00\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Создан обычный клиент\", () => {",
+              "    const user = pm.response.json();",
+              "    pm.expect(user.name).to.eql(\"Тестовый клиент\");",
+              "    pm.expect(user.isAdmin).to.eql(false);",
+              "    pm.expect(user).not.to.have.property(\"password\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/register",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Тестовый клиент\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "04. Вход в систему",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Сеанс открыт\", () => {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.token).to.be.a(\"string\").and.not.empty;",
+              "    pm.environment.set(\"token\", result.token);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/login",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "05. Мой профиль",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Почта совпадает\", () => pm.expect(pm.response.json().email).to.eql(pm.environment.get(\"email\")));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/me"
+      }
+    },
+    {
+      "name": "06. Список клиентов доступен только администратору",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/admin/clients"
+      }
+    },
+    {
+      "name": "07. Поиск свободного места",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Место свободно\", () => {",
+              "    const found = pm.response.json().find(s => s.isFree);",
+              "    pm.expect(found).to.be.an(\"object\");",
+              "    pm.environment.set(\"spaceId\", found.id);",
+              "    pm.environment.set(\"hourlyPrice\", found.hourlyPriceKopecks);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/spaces?start={{start}}&end={{end}}"
+      }
+    },
+    {
+      "name": "08. Конец раньше начала",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Есть пояснение ошибки\", () => pm.expect(pm.response.json().detail).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": "{{baseUrl}}/api/bookings/preview",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"spaceId\": {{spaceId}},\n  \"start\": \"{{end}}\",\n  \"end\": \"{{start}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "09. Расчёт цены за час",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Час по тарифу без скидки\", () => {",
+              "    const price = pm.response.json();",
+              "    pm.expect(price.minutes).to.eql(60);",
+              "    pm.expect(price.discountPercent).to.eql(0);",
+              "    pm.expect(price.totalKopecks).to.eql(Number(pm.environment.get(\"hourlyPrice\")));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": "{{baseUrl}}/api/bookings/preview",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"spaceId\": {{spaceId}},\n  \"start\": \"{{start}}\",\n  \"end\": \"{{end}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "10. Создание брони",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Бронь подтверждена, выдан пропуск\", () => {",
+              "    const item = pm.response.json();",
+              "    pm.environment.set(\"bookingId\", item.id);",
+              "    pm.expect(item.status).to.eql(\"confirmed\");",
+              "    pm.expect(item.passCode).to.be.a(\"string\").and.not.empty;",
+              "    pm.expect(item.totalKopecks).to.eql(Number(pm.environment.get(\"hourlyPrice\")));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": "{{baseUrl}}/api/bookings",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"spaceId\": {{spaceId}},\n  \"start\": \"{{start}}\",\n  \"end\": \"{{end}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "11. Попытка повторного бронирования",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+              "pm.test(\"Конфликт занятого места\", () => pm.expect(pm.response.json().detail).to.include(\"занято\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": "{{baseUrl}}/api/bookings",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"spaceId\": {{spaceId}},\n  \"start\": \"{{start}}\",\n  \"end\": \"{{end}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "12. Место занято",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Место недоступно\", () => {",
+              "    const item = pm.response.json().find(s => s.id === Number(pm.environment.get(\"spaceId\")));",
+              "    pm.expect(item.isFree).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/spaces?start={{start}}&end={{end}}"
+      }
+    },
+    {
+      "name": "13. Мои бронирования",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"В списке одна бронь\", () => {",
+              "    const list = pm.response.json();",
+              "    pm.expect(list).to.have.lengthOf(1);",
+              "    pm.expect(list[0].id).to.eql(Number(pm.environment.get(\"bookingId\")));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/bookings"
+      }
+    },
+    {
+      "name": "14. Отмена брони",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/bookings/{{bookingId}}/cancel"
+      }
+    },
+    {
+      "name": "15. Проверка отмены",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Бронь отменена и код аннулирован\", () => {",
+              "    const item = pm.response.json()[0];",
+              "    pm.expect(item.status).to.eql(\"cancelled\");",
+              "    pm.expect(item.passCode).to.eql(null);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/bookings"
+      }
+    },
+    {
+      "name": "16. Место снова свободно",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Место доступно\", () => {",
+              "    const item = pm.response.json().find(s => s.id === Number(pm.environment.get(\"spaceId\")));",
+              "    pm.expect(item.isFree).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/spaces?start={{start}}&end={{end}}"
+      }
+    },
+    {
+      "name": "17. Завершение сеанса",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/auth/logout"
+      }
+    },
+    {
+      "name": "18. Старый токен отклоняется",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.environment.set(\"token\", \"\");",
+              "pm.environment.set(\"password\", \"\");"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/me"
+      }
+    }
+  ]
+}

@@ -3,7 +3,8 @@
     "SpaceWork": {
       "commandName": "Project",
       "launchBrowser": true,
-      "applicationUrl": "http://localhost:5048",
+      "launchUrl": "swagger",
+      "applicationUrl": "http://127.0.0.1:5048",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       }

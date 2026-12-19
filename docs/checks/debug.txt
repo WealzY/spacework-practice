@@ -1,0 +1,11 @@
+Visual Studio Community 18.0. 20.12.2026 01:20:20.
+Остановка в SpaceWork.Core.Session.Calculate, Session.cs, строка 84, причина 9.
+spaceId = 1
+price = 20000
+minutes = 90
+membership.Discount = 10
+Шаг 1, StepOver. SpaceWork.Core.Session.Calculate.
+amount = 27000
+Шаг 2, StepOver. SpaceWork.Core.Session.Calculate.
+total = 27000
+После продолжения тест вернул Booking 1, Стол 1, 21.12.2026 10:00 – 11:30, confirmed, 27000 копеек, скидка 10%.

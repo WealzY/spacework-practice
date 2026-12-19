@@ -1,0 +1,24 @@
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+  Пройден SpaceWork.Tests.BookingTests.ExcelAndBackupContainSavedBooking [560 ms]
+  Пройден SpaceWork.Tests.BookingTests.DailyBackupIsNotReplacedByNextLogin [414 ms]
+  Пройден SpaceWork.Tests.BookingTests.CredentialsAndAdminRoleAreProtected [367 ms]
+  Пройден SpaceWork.Tests.BookingTests.ClientCannotSeeOrCancelOtherBookingsOrEditCatalog [251 ms]
+  Пройден SpaceWork.Tests.BookingTests.CancellationReleasesPlaceAndInvalidatesPass [255 ms]
+  Пройден SpaceWork.Tests.BookingTests.CompletedBookingCannotBeCancelledThroughApi [247 ms]
+  Пройден SpaceWork.Tests.BookingTests.MembershipUsesVisitDateAndBestDiscount [255 ms]
+  Пройден SpaceWork.Tests.BookingTests.DiscountUsesMoscowDayEvenAroundMidnight [249 ms]
+  Пройден SpaceWork.Tests.BookingTests.ImportIsIdempotentAndInvalidDataRollsBack [247 ms]
+  Пройден SpaceWork.Tests.BookingTests.InvalidTimesAndUnknownSpacesFailBeforeSaving [254 ms]
+  Пройден SpaceWork.Tests.BookingTests.ConflictLeavesNoPassAndAdjacentIntervalsAreAllowed [251 ms]
+  Пройден SpaceWork.Tests.BookingTests.PriceIsRoundedToKopecksOnce(minutes: 1, expected: 833) [241 ms]
+  Пройден SpaceWork.Tests.BookingTests.PriceIsRoundedToKopecksOnce(minutes: 60, expected: 50000) [238 ms]
+  Пройден SpaceWork.Tests.BookingTests.PriceIsRoundedToKopecksOnce(minutes: 90, expected: 75000) [239 ms]
+  Пройден SpaceWork.Tests.BookingTests.PriceIsRoundedToKopecksOnce(minutes: 2, expected: 1667) [245 ms]
+  Пройден SpaceWork.Tests.BookingTests.ChangingCatalogDoesNotRecalculatePreviousBookings [250 ms]
+  Пройден SpaceWork.Tests.BookingTests.SimultaneousRequestsOnlyCreateOneBooking [572 ms]
+Тестовый запуск выполнен.
+Всего тестов: 17
+     Пройдено: 17
+ Общее время: 8.0929 Секунды
+
+SpaceWork.Core   412 / 425   96,94 %

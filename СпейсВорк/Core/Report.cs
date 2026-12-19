@@ -18,7 +18,7 @@ internal static class Report
 
     private static XElement Link(string type, string target) =>
         new(Relations + "Relationships", new XElement(Relations + "Relationship",
-            new XAttribute("Id", "rId1"), new XAttribute("Type", Office + "/" + type),
+            new XAttribute("Id", "rId1"), new XAttribute("Type", Office.NamespaceName + "/" + type),
             new XAttribute("Target", target)));
 
     internal static byte[] Create(List<Booking> bookings)

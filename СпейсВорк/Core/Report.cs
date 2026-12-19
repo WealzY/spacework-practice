@@ -38,8 +38,11 @@ internal static class Report
         var columns = new XElement(Sheet + "cols", widths.Select((width, i) =>
             new XElement(Sheet + "col", new XAttribute("min", i + 1), new XAttribute("max", i + 1),
                 new XAttribute("width", width), new XAttribute("customWidth", 1))));
-        var sheet = new XElement(Sheet + "worksheet", columns, rows, new XElement(Sheet + "autoFilter",
-            new XAttribute("ref", $"A1:H{bookings.Count + 1}")));
+        var sheet = new XElement(Sheet + "worksheet",
+            new XElement(Sheet + "sheetPr", new XElement(Sheet + "pageSetUpPr", new XAttribute("fitToPage", 1))),
+            columns, rows, new XElement(Sheet + "autoFilter", new XAttribute("ref", $"A1:H{bookings.Count + 1}")),
+            new XElement(Sheet + "pageSetup", new XAttribute("orientation", "landscape"),
+                new XAttribute("fitToWidth", 1), new XAttribute("fitToHeight", 0)));
         var workbook = new XElement(Sheet + "workbook", new XAttribute(XNamespace.Xmlns + "r", Office),
             new XElement(Sheet + "sheets", new XElement(Sheet + "sheet", new XAttribute("name", "Бронирования"),
                 new XAttribute("sheetId", 1), new XAttribute(Office + "id", "rId1"))));

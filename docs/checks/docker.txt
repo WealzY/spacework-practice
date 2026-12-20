@@ -1,0 +1,24 @@
+СпейсВорк   20.12.2026 20:31
+WSL                     docker-desktop Running 2
+Docker Engine           29.7.2 (linux)
+Docker Compose          5.5.1
+docker compose config --quiet     OK
+docker compose up -d --build      Image spacework-api Built
+docker compose ps
+spacework-api-1   running   127.0.0.1:5048->8080/tcp
+Том базы данных         spacework_data -> /app/data
+GET /health             HTTP 200    ok
+GET /swagger/index.html HTTP 200
+GET /swagger/v1/swagger.json      HTTP 200    СпейсВорк    путей: 17
+
+Проверка на отдельной базе, порт 18548
+POST /api/auth/register HTTP 201
+POST /api/auth/login    HTTP 200
+GET  /api/spaces        HTTP 200    мест в каталоге: 8
+POST /api/bookings      HTTP 201    бронь №1, Стол 1
+docker compose up -d --force-recreate --no-build --pull never
+Контейнер               050a015c076a -> 7b0abb8a7c0d
+Том до и после          spacework-check-2012-60af_data
+POST /api/auth/login    HTTP 200    тот же клиент
+GET  /api/bookings      HTTP 200    найдена бронь №1
+Место, время, сумма, статус и код пропуска совпали. Место занято.

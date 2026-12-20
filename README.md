@@ -50,6 +50,8 @@ dotnet run --project "СпейсВорк/WinForms/SpaceWork.WinForms.csproj" -c 
 
 Для запуска API из корня проекта выполните `dotnet run --project "СпейсВорк/SpaceWork.csproj"` и откройте [Swagger UI](http://127.0.0.1:5048/swagger). Вне контейнера API использует ту же локальную базу, что и приложение Windows. Перед автоматическими тестами выберите отдельную базу по [инструкции Postman](СпейсВорк/Postman/README.md).
 
-Инструкция по [Docker Compose](docs/Docker.md) описывает настройки `.env`, том для SQLite и проверку после перезапуска. В Git хранится только [.env.example](.env.example). Рабочая база, резервные копии, пароли и личные документы в Git не входят.
+При запуске через [Docker Compose](docs/Docker.md) сервер использует отдельную базу SQLite. Оба способа запуска API по умолчанию используют порт 5048. Чтобы перейти с Docker на запуск API из Visual Studio, выполните `docker compose stop` в папке проекта. Вернуть сервер в Docker можно командой `docker compose up -d` после остановки локального API.
+
+В Git хранится пример настроек [.env.example](.env.example). Рабочая база, резервные копии, пароли и личные документы в Git не входят.
 
 Разработка ведётся в ветках `feature/*` с объединением в `develop`. Проверенная версия переносится через `release/*` в `main`. В [GitHub Actions](.github/workflows/ci.yml) подготовлены сборка Windows с проверкой покрытия и запуск API на Ubuntu с проверкой сохранения данных.

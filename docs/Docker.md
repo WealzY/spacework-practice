@@ -25,26 +25,19 @@ Invoke-RestMethod http://127.0.0.1:5048/health
 
 ## Проверка сохранения данных
 
-1. Зарегистрируйте клиента в Swagger через `POST /api/auth/register`.
-2. Пересоздайте контейнер командой `docker compose up -d --force-recreate`.
-3. После запуска войдите с теми же данными через `POST /api/auth/login`. В ответе должен быть токен.
+1. Зарегистрируйте клиента через `POST /api/auth/register` и войдите через `POST /api/auth/login`. Вставьте токен в поле Authorize в Swagger.
+2. Через `GET /api/spaces` найдите свободное место на будущий час. Создайте бронь через `POST /api/bookings` и запомните её номер.
+3. Пересоздайте контейнер командой `docker compose up -d --force-recreate`.
+4. Войдите заново и замените токен в Authorize. Вызовите `GET /api/bookings` и сравните номер брони, место, время и стоимость. В списке мест на этот час у выбранного стола должно быть `isFree = false`.
 
 База `/app/data/spacework.db` находится в томе `spacework_data`. Команда `docker compose down` остановит сервер и сохранит этот том.
 
 ## Что проверено на учебном ПК
 
-Проверка конфигурации Compose прошла. Сервер собран для Linux x64. Отдельно в Windows проверен запуск опубликованного API. Ответили `/health` и Swagger, регистрация вернула 201, после перезапуска вход вернул 200, в каталоге было 8 мест.
+20.12.2026 на ПК с Windows и WSL 2 собран образ `spacework-api`. Контейнер запустился через Docker Compose. На порту 5048 запрос `/health` вернул `ok`, открылась страница Swagger.
 
-Запустить контейнер на этом ПК не удалось. При пробном запуске Compose движок Docker Desktop вернул ошибку 500 на запрос `/_ping`. WSL сообщил, что запуск WSL 2 недоступен. Повторить диагностику можно в PowerShell.
+Для проверки сохранения данных использована отдельная копия сервера на порту 18548 со своим томом SQLite. В каталоге было 8 мест. Клиент забронировал «Стол 1». После пересоздания контейнера клиент вошёл повторно и увидел ту же бронь № 1. Время, стоимость и код пропуска совпали, стол остался занят на выбранный час. После проверки тестовая копия удалена.
 
-```powershell
-wsl --status
-Get-CimInstance Win32_OptionalFeature -Filter "Name='VirtualMachinePlatform'" |
-    Select-Object Name, InstallState
-docker desktop status
-docker version
-```
-
-Виртуализация процессора включена, но у компонента Windows «Платформа виртуальной машины» значение `InstallState = 2` ([компонент выключен](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-optionalfeature)). Для работы WSL 2 нужно включить этот компонент с правами администратора и перезагрузить ПК по [инструкции Microsoft](https://learn.microsoft.com/en-us/windows/wsl/troubleshooting). Настройки Windows при проверке не менялись.
+[Журнал проверки](checks/docker.txt)
 
 В `.github/workflows/ci.yml` подготовлена проверка в GitHub Actions. На Windows она собирает решение и проверяет покрытие строк `SpaceWork.Core` тестами от 70 %. На Ubuntu собирает Docker-образ и проверяет вход после пересоздания контейнера. До публикации проекта эти задания в GitHub не запускались.
